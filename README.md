@@ -7,13 +7,21 @@ This is a deliberately insecure web application designed for security training, 
 **DO NOT deploy this application on public servers or in production environments.** The creators assume no liability for any misuse of this application.
 
 -----
-<!-- //screenshots -->
+
 ## Screenshots
-![Home](https://github.com/Ishani-Shree/Vulnerable-Web-Application/blob/main/images/Home.png)
 
-![Home2](https://github.com/Ishani-Shree/Vulnerable-Web-Application/blob/main/images/Home2.png)
+### Dashboard
+![Dashboard](images/Dashboard.png)
 
-For more images <[click here](https://github.com/Ishani-Shree/Vulnerable-Web-Application/tree/main/images)>
+### Vulnerability Tools
+![Tools](images/Tools.png)
+
+### XSS Demo (GET)
+![XSS GET](images/XSS1.png)
+
+### XSS Demo (POST)
+![XSS POST](images/XSS2.png)
+
 -----
 
 ## ✨ Features
@@ -34,6 +42,7 @@ The application includes the following intentionally implemented vulnerabilities
 
   * **Description**: The "Ping Tool" allows users to execute arbitrary system commands on the server by injecting them into the ping utility.
   * **Location**: `/protected/command-injection.html`
+  * **⚠️ Note**: This vulnerability only works on **Linux/macOS** systems. It will **not** function on Windows due to differences in shell command syntax.
 
 ### 2\. **SQL Injection (SQLi)**
 
