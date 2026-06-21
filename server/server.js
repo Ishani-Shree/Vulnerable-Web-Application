@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -9,7 +10,7 @@ import mysql from 'mysql2';
 import session from 'express-session';
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Helper to get correct directory paths
 const __filename = fileURLToPath(import.meta.url);
@@ -22,7 +23,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // Session Middleware Setup
 app.use(session({
-    secret: 'a-very-secret-key-that-should-be-in-an-env-file',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false }
@@ -30,10 +31,10 @@ app.use(session({
 
 // --- Database Connection ---
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: '',   // write your username of mysql
-    password: '',   // give your password
-    database: 'vulnerable_app'  // create a database named vulnerable_app
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
 });
 
 // =====================
